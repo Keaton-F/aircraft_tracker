@@ -1,4 +1,5 @@
 from src.api import AeroplanesAPI
+from src.aeroplane import Aeroplane
 
 
 def main():
@@ -6,23 +7,29 @@ def main():
     api = AeroplanesAPI()
 
     country = "Spain"
-    print(f"Запрашиваем координаты и самолеты для страны: {country}...")
+    print(f"Запрашиваем данные для страны: {country}...")
+    raw_planes = api.get_aeroplanes(country)
 
-    # Получаем список самолетов
-    planes = api.get_aeroplanes(country)
+    if raw_planes:
+        planes_objects = Aeroplane.cast_to_object_list(raw_planes)
+        print(f"Успешно создано и провалидировано объектов Aeroplane: {len(planes_objects)}")
 
-    if planes is None:
-        print(
-            "Не удалось получить данные. Проверьте интернет или статус-код:",
-            api.last_status_code,
-        )
-    elif not planes:
-        print(f"В данный момент над страной {country} нет самолетов в системе.")
+        if len(planes_objects) >= 2:
+            print("\n--- Проверка вывода ---")
+            p1 = planes_objects[0]
+            p2 = planes_objects[1]
+            print("Самолет 1:", p1)
+            print("Самолет 2:", p2)
+
+            print("\n--- Проверка умного сравнения (Скорость + Высота) ---")
+            if p1 > p2:
+                print(f"Результат: {p1.callsign} имеет приоритет по параметрам, чем {p2.callsign}")
+            elif p1 < p2:
+                print(f"Результат: {p1.callsign} уступает по параметрам, чем {p2.callsign}")
+            else:
+                print(f"Результат: Параметры самолетов полностью идентичны")
     else:
-        print(f"Успех! Всего найдено самолетов в воздушном пространстве: {len(planes)}")
-        print("\nВот данные первых двух самолетов для примера:")
-        for plane in planes[:2]:
-            print(plane)
+        print("Данные не получены.")
 
 
 if __name__ == "__main__":
