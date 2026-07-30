@@ -1,6 +1,7 @@
 import json
 import os
 from abc import ABC, abstractmethod
+
 from src.aeroplane import Aeroplane
 
 
@@ -87,10 +88,7 @@ class JSONSaver(BaseSaver):
             return data
 
         # Ищем совпадения без учета регистра
-        filtered_data = [
-            item for item in data
-            if item.get("origin_country", "").lower() == country_name.lower()
-        ]
+        filtered_data = [item for item in data if item.get("origin_country", "").lower() == country_name.lower()]
         return filtered_data
 
     def delete_aeroplane(self, aeroplane: Aeroplane) -> None:

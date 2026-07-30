@@ -8,10 +8,7 @@ def filter_aeroplanes(aeroplanes: list[Aeroplane], countries: list[str]) -> list
 
     # Переводим искомые страны в нижний регистр для надежности сравнения
     countries_lower = [c.lower() for c in countries]
-    return [
-        p for p in aeroplanes
-        if p.origin_country.lower() in countries_lower
-    ]
+    return [p for p in aeroplanes if p.origin_country.lower() in countries_lower]
 
 
 def sort_aeroplanes_by_altitude_desc(aeroplanes: list[Aeroplane]) -> list[Aeroplane]:

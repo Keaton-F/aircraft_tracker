@@ -1,8 +1,9 @@
 import os
 from abc import ABC, abstractmethod
-from opensky_api import OpenSkyApi
+
 import requests
 from dotenv import load_dotenv
+from opensky_api import OpenSkyApi  # type: ignore # Игнорируем отсутствие тайпингов в библиотеке
 
 
 class BaseAPI(ABC):
@@ -23,8 +24,8 @@ class AeroplanesAPI(BaseAPI):
     """Класс для работы с API OpenStreetMap (Nominatim) и официальным клиентом OpenSky."""
 
     def __init__(self) -> None:
-        self.nominatim_url: str = "https://nominatim.openstreetmap.org/search"
-        self.opensky_client: OpenSkyApi = OpenSkyApi()  # Официальный клиент
+        self.nominatim_url: str = "https://openstreetmap.org"
+        self.opensky_client: OpenSkyApi = OpenSkyApi()
         self.aeroplanes: list[list] = []
         self.last_status_code: int | None = None
 
@@ -34,14 +35,10 @@ class AeroplanesAPI(BaseAPI):
     def get_country_coordinates(self, country_name: str) -> list[str] | None:
         """Получает координаты boundingbox для указанной страны из Nominatim."""
         params = {"q": country_name, "format": "json", "limit": 1}
-        headers = {
-            "User-Agent": f"SkyproAircraftTrackerProject/1.0 (Contact: {self._email})"
-        }
+        headers = {"User-Agent": f"SkyproAircraftTrackerProject/1.0 (Contact: {self._email})"}
 
         try:
-            response = requests.get(
-                self.nominatim_url, params=params, headers=headers, timeout=10
-            )
+            response = requests.get(self.nominatim_url, params=params, headers=headers, timeout=10)
             self.last_status_code = response.status_code
 
             if response.status_code == 200:
@@ -59,6 +56,7 @@ class AeroplanesAPI(BaseAPI):
             return None
 
         try:
+            # Превращаем в явный словарь строк/чисел, чтобы обрадовать mypy
             bbox = (
                 float(boundingbox[0]),
                 float(boundingbox[1]),
@@ -72,12 +70,28 @@ class AeroplanesAPI(BaseAPI):
             if response and response.states:
                 raw_states_list = []
                 for s in response.states:
-                    raw_states_list.append([
-                        s.icao24, s.callsign, s.origin_country, s.time_position,
-                        s.last_contact, s.longitude, s.latitude, s.baro_altitude,
-                        s.on_ground, s.velocity, s.true_track, s.vertical_rate,
-                        s.sensors, s.geo_altitude, s.squawk, s.spi, s.position_source, s.category
-                    ])
+                    raw_states_list.append(
+                        [
+                            s.icao24,
+                            s.callsign,
+                            s.origin_country,
+                            s.time_position,
+                            s.last_contact,
+                            s.longitude,
+                            s.latitude,
+                            s.baro_altitude,
+                            s.on_ground,
+                            s.velocity,
+                            s.true_track,
+                            s.vertical_rate,
+                            s.sensors,
+                            s.geo_altitude,
+                            s.squawk,
+                            s.spi,
+                            s.position_source,
+                            s.category,
+                        ]
+                    )
                 self.aeroplanes = raw_states_list
                 return self.aeroplanes
 

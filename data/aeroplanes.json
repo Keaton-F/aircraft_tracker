@@ -1,0 +1,32 @@
+[
+    {
+        "callsign": "PSMSA",
+        "origin_country": "Brazil",
+        "velocity": 209.56,
+        "baro_altitude": 12496.8
+    },
+    {
+        "callsign": "AFR741",
+        "origin_country": "France",
+        "velocity": 274.46,
+        "baro_altitude": 12192.0
+    },
+    {
+        "callsign": "AFR465",
+        "origin_country": "France",
+        "velocity": 270.36,
+        "baro_altitude": 12192.0
+    },
+    {
+        "callsign": "AFR940",
+        "origin_country": "France",
+        "velocity": 239.49,
+        "baro_altitude": 12192.0
+    },
+    {
+        "callsign": "PUE502",
+        "origin_country": "Spain",
+        "velocity": 255.01,
+        "baro_altitude": 12192.0
+    }
+]
