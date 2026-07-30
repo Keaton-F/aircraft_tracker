@@ -36,11 +36,11 @@ class JSONSaver(BaseSaver):
         self.data_dir = os.path.join(base_dir, "data")
         self.file_path = os.path.join(self.data_dir, filename)
 
-        # создаем папку data, если её нет
+        # Создаем папку data, если её нет
         if not os.path.exists(self.data_dir):
             os.makedirs(self.data_dir)
 
-        # если файл не существует, создаем его с пустым JSON-списком внутри
+        # Если файл не существует, создаем его с пустым JSON-списком внутри
         if not os.path.exists(self.file_path):
             self._save_to_file([])
 
@@ -64,7 +64,7 @@ class JSONSaver(BaseSaver):
 
         data = self._read_file()
 
-        # превращаем объект в словарь перед записью в JSON
+        # Превращаем объект в словарь перед записью в JSON
         plane_dict = {
             "callsign": aeroplane.callsign,
             "origin_country": aeroplane.origin_country,
@@ -72,10 +72,10 @@ class JSONSaver(BaseSaver):
             "baro_altitude": aeroplane.baro_altitude,
         }
 
-        # проверяем, нет ли уже самолета с таким же позывным в файле
+        # Проверяем, нет ли уже самолета с таким же позывным в файле
         for item in data:
             if item.get("callsign") == aeroplane.callsign:
-                return  # если дубликат найден, выходим
+                return  # Если дубликат найден, выходим
 
         data.append(plane_dict)
         self._save_to_file(data)
@@ -86,7 +86,7 @@ class JSONSaver(BaseSaver):
         if not country_name:
             return data
 
-        # ищем совпадения без учета регистра
+        # Ищем совпадения без учета регистра
         filtered_data = [
             item for item in data
             if item.get("origin_country", "").lower() == country_name.lower()
@@ -99,7 +99,7 @@ class JSONSaver(BaseSaver):
             return
 
         data = self._read_file()
-        # сохраняем все элементы, кроме удаляемого самолета
+        # Сохраняем все элементы, кроме удаляемого самолета
         updated_data = [item for item in data if item.get("callsign") != aeroplane.callsign]
 
         self._save_to_file(updated_data)
